@@ -1,0 +1,229 @@
+# The house theme: one neutral hue, two schemes.
+#
+# Monotone is a constraint, not a lack. Nothing here is coloured for
+# decoration, so the only things that carry a hue are the three state
+# signals - and they carry the least chroma that still reads as itself -
+# and the four voices at the foot of this file, never painted at full strength.
+# Everything else separates by weight, by rule and by inversion, which is
+# what a printed sheet has always had to do.
+#
+# Every key in this file is required and no other key is allowed. build.py
+# rejects a misspelling instead of silently dropping it, which is the whole
+# point of putting the palette in a schema rather than in CSS.
+
+[meta]
+name = "mono"
+label = "Mono"
+default-scheme = "system"
+order = 0
+
+[font]
+# One face does the work of three here. A second family is allowed but not
+# expected: swap the value, rebuild, and every surface follows.
+# JetBrains Mono stands second because src/fonts bundles it: an app or a
+# page that inlines its faces can carry no other mono.
+mono = "'Berkeley Mono', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace"
+sans = "'Berkeley Mono', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace"
+display = "'Berkeley Mono', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace"
+weight-text = 400
+weight-label = 500
+weight-strong = 600
+
+[type]
+base = "1rem"
+scale = 1.26
+measure = "72ch"
+leading = 1.5
+label-size = "0.66rem"
+label-track = "0.08em"
+display-track = "-0.02em"
+display-leading = 0.92
+
+[space]
+step = "0.35rem"
+gutter-min = "0.9rem"
+gutter-ideal = "2.4vw"
+gutter-max = "1.6rem"
+sheet-max = "76rem"
+# Between grid columns, wider than the gutter.
+gutter-col-min = "1.5rem"
+gutter-col-ideal = "4vw"
+gutter-col-max = "3.5rem"
+# A ruled label grid's row, and the row an opening's title stands on.
+label-row = "8.75rem"
+title-row = "16rem"
+
+[shape]
+radius = "0"
+hairline = "1px"
+dot = "2px"
+dot-pitch = "6px"
+
+# Paper noise over the sheet: one inline SVG, laid on the ink. It darkens a
+# light sheet and lifts a dark one; the build picks the pair by each scheme's
+# computed ground, so an extra scheme needs no entry here.
+[grain]
+image = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E"
+opacity-light = 0.22
+opacity-dark = 0.14
+blend-light = "multiply"
+blend-dark = "screen"
+
+[palette.light]
+bg = "#f2f0ec"
+surface = "#e8e5df"
+surface-hover = "#dfdbd3"
+raised = "#dedad2"
+line = "#c2beb3"
+line-soft = "#dbd7cf"
+text = "#16181c"
+muted = "#55555d"
+faint = "#83807a"
+accent = "#16181c"
+accent-ink = "#f2f0ec"
+band = "#16181c"
+band-ink = "#eae7df"
+ok = "#2f6b3f"
+warn = "#6d5010"
+danger = "#8f2d2d"
+# A cleared screenshot's ground: white paper in a light scheme, the page in a dark one.
+mat = "#ffffff"
+
+[palette.dark]
+bg = "#0e1013"
+surface = "#16181b"
+surface-hover = "#1f2126"
+raised = "#1e2025"
+line = "#343740"
+line-soft = "#23252a"
+text = "#e6e3db"
+muted = "#a3a099"
+faint = "#6d6a65"
+accent = "#e6e3db"
+accent-ink = "#0e1013"
+band = "#24262b"
+band-ink = "#e6e3db"
+ok = "#8fbf98"
+warn = "#d2ad57"
+danger = "#e59797"
+mat = "#0e1013"
+
+[code]
+# No hue to spend on a keyword, so it spends weight. A monochrome highlighter
+# is not a compromise here - it is the same argument the rest of the system
+# makes, that one face and three weights outrank a second colour.
+keyword-weight = 700
+comment-style = "italic"
+string-style = "normal"
+
+# Two hues, and they are not new ones: a literal is the theme's ok colour and
+# a number its warn colour. The theme inks in exactly three hues, and code
+# borrows two of them rather than introducing a syntax palette - which is what
+# keeps the page monotone while a code well still separates at a glance.
+# Keyword and name stay ink, because weight already says what they are and a
+# hue on top of 700 says it twice.
+[syntax.light]
+keyword = "#16181c"
+name = "#16181c"
+string = "#2f6b3f"
+number = "#6d5010"
+comment = "#6f6c66"
+punct = "#55555d"
+
+[syntax.dark]
+keyword = "#e6e3db"
+name = "#e6e3db"
+string = "#8fbf98"
+number = "#d2ad57"
+comment = "#8b8880"
+punct = "#a3a099"
+
+# Two extra schemes, paper and ink at their extremes: the same roles with the
+# warmth taken out and the ground pushed to pure white and pure black. A page
+# offers them by name; the machine's preference never picks one. The state
+# and syntax hues are the day and night ones above, unchanged, because they
+# already carry the least chroma that reads.
+[palette.white]
+bg = "#ffffff"
+surface = "#f2f2f2"
+surface-hover = "#e6e6e6"
+raised = "#ebebeb"
+line = "#b8b8b8"
+line-soft = "#dedede"
+text = "#000000"
+muted = "#4d4d4d"
+faint = "#808080"
+accent = "#000000"
+accent-ink = "#ffffff"
+band = "#000000"
+band-ink = "#ffffff"
+ok = "#2f6b3f"
+warn = "#6d5010"
+danger = "#8f2d2d"
+mat = "#ffffff"
+
+[palette.black]
+bg = "#000000"
+surface = "#0f0f0f"
+surface-hover = "#1c1c1c"
+raised = "#171717"
+line = "#404040"
+line-soft = "#262626"
+text = "#ffffff"
+muted = "#b3b3b3"
+faint = "#737373"
+accent = "#ffffff"
+accent-ink = "#000000"
+band = "#1f1f1f"
+band-ink = "#ffffff"
+ok = "#8fbf98"
+warn = "#d2ad57"
+danger = "#e59797"
+mat = "#000000"
+
+[syntax.white]
+keyword = "#000000"
+name = "#000000"
+string = "#2f6b3f"
+number = "#6d5010"
+comment = "#6b6b6b"
+punct = "#4d4d4d"
+
+[syntax.black]
+keyword = "#ffffff"
+name = "#ffffff"
+string = "#8fbf98"
+number = "#d2ad57"
+comment = "#8c8c8c"
+punct = "#b3b3b3"
+
+# Who speaks in a demo: four hues, the first seeds of palettes/hues.toml that
+# are no state's colour. A hue here is never painted as it stands: the build
+# mixes a little of it into the page and the hairline, so a turn is told from
+# the next one and the sheet stays a sheet. The same four serve every scheme.
+[voice.light]
+1 = "#4c6cac"
+2 = "#b46830"
+3 = "#7c64a4"
+4 = "#3e8e9e"
+
+
+[voice.dark]
+1 = "#4c6cac"
+2 = "#b46830"
+3 = "#7c64a4"
+4 = "#3e8e9e"
+
+
+[voice.white]
+1 = "#4c6cac"
+2 = "#b46830"
+3 = "#7c64a4"
+4 = "#3e8e9e"
+
+
+[voice.black]
+1 = "#4c6cac"
+2 = "#b46830"
+3 = "#7c64a4"
+4 = "#3e8e9e"

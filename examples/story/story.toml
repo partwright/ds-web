@@ -1,0 +1,320 @@
+# A specimen document: every layout once, and every field the model knows,
+# with a comment saying what it is for. src/story/model.js is the one place that
+# decides what is valid; this file is what valid looks like. The pictures are
+# placeholder panels, and the words are an invented diary entry - nothing here
+# is about anyone.
+
+title = "The week the benches left"
+standfirst = "Six signs, one street, and the morning the seats went with them."
+date = "2026-09-20"
+
+# Free rows, drawn as a spec sheet under the standfirst. Anything a reader
+# wants to know before the first page: provenance, length, method.
+[facts]
+signs = "6"
+reading = "4 minutes"
+
+# --- pages -------------------------------------------------------------------
+# Each [[page]] is one section of the sheet, cut by a hairline and numbered.
+# `layout` is one of: cover, text, single, split, strip, pair, tree, comic, log. It says where the
+# media sits against the prose, and what the page turns into on a phone.
+
+[[page]]
+layout = "cover"                # one picture across the sheet, heading on it
+id = "cover"
+heading = "The week the benches left"
+aspect = "16:9"                 # W:H, inherited by every media on this page
+[[page.media]]
+src = "panels/cover.svg"        # relative to this file
+alt = "A circle struck through by a diagonal line, in a heavy frame."
+caption = "The sign on the first bench, before the bench went."
+
+[[page]]
+layout = "text"                 # prose alone, at reading measure
+text = """
+On Monday the sign said *no sitting*, and there was still a bench under it to
+sit on. That is the version of the sign I think of as honest: a rule and the
+thing it applies to, side by side, so that you can see what is being asked.
+
+By Thursday the bench was gone and the sign was not. Now it forbids a thing
+that cannot be done, which is a different kind of sign. See the
+[earlier entry](#pole) for the pole it hangs from.
+"""
+
+[[page]]
+layout = "split"                # picture beside prose; stacks on a phone
+id = "pole"                     # the anchor, #pole; without one it is #p and the number
+side = "right"                  # which side the picture takes; default left
+heading = "The pole"
+text = """
+A pole with one sign on it is a message. A pole with four is a committee.
+This one has grown a sign every year I have walked past it, and each one
+forbids something narrower than the last.
+
+The newest is the smallest, and it is the only one anybody obeys.
+"""
+[[page.media]]
+src = "panels/04.svg"
+alt = "A wide frame split by a horizontal line, like a horizon."
+aspect = "4:3"                  # a media aspect overrides the page's
+[page.media.inset]              # the real thing, small in the top corner; a click opens it
+src = "panels/cover.svg"
+alt = "The sign the drawing stands for."
+
+[[page]]
+layout = "strip"                # a row of panels, read left to right
+id = "strip"
+heading = "Three mornings"
+aspect = "1:1"                  # a strip wants one ratio for every panel
+text = """
+Same corner, three days. The order matters and the captions are the whole
+joke, which is why a strip is its own layout and not three singles.
+"""
+[[page.media]]
+src = "panels/01.svg"
+alt = "A square with a diagonal through it."
+caption = "Mon."
+[[page.media]]
+src = "panels/02.svg"
+alt = "A triangle, point up."
+caption = "Wed."
+[[page.media]]
+src = "panels/03.svg"
+alt = "A circle with a filled centre."
+caption = "Fri."
+caption-style = "prose"         # the viewer's caption: label (default), prose, none, or viewer (only there)
+
+[[page]]
+layout = "comic"                # one row of a comic; rows in a run read as one comic
+heading = "The bench, in three rows"
+aspect = "4:3"                  # the shape of one of the row's three cells; 1:1 without
+[[page.media]]
+src = "panels/cover.svg"
+alt = "A circle struck through by a diagonal line, across the whole row."
+span = 3                        # cells wide, 1 to 3; a row's spans add up to at most 3
+label = "Monday"                # plain text at the head of the first box
+boxes = [                       # one or two; the second sits bottom right
+  "The bench is there. So is the sign, at the height of a seated head, which is where nobody sitting would ever read it.",
+  "I sat under it anyway.",
+]
+[page.media.inset]
+src = "panels/01.svg"
+alt = "The sign the drawing stands for."
+
+[[page]]
+layout = "comic"
+aspect = "4:3"
+[[page.media]]
+src = "panels/01.svg"
+alt = "A square with a diagonal through it."
+span = 2
+label = "Wednesday"
+boxes = [
+  "Two men in orange unbolt it before eight. They leave the four bolts standing in the pavement, *for later*, one of them says.",
+  "Later never says when.",
+]
+[[page.media]]
+src = "panels/03.svg"
+alt = "A circle with a filled centre."
+label = "Wednesday, noon"
+boxes = ["A pigeon checks the bolts, then the sign, then leaves."]
+
+[[page]]
+layout = "comic"
+aspect = "4:3"
+[[page.media]]
+src = "panels/04.svg"
+alt = "A wide frame split by a horizontal line."
+label = "Friday"
+boxes = [
+  "The sign is still up. It forbids sitting on a bench that is not there, which makes it the only rule on the street everyone keeps.",
+  "I stood under it, to be sure.",
+]
+[[page.media]]                  # no boxes: a silent panel, half width on a phone
+src = "panels/05.svg"
+alt = "A frame crossed by one diagonal line."
+[[page.media]]
+src = "panels/02.svg"
+alt = "A triangle, point up."
+boxes = ["By Sunday the bolts are gone too."]
+
+[[page]]
+layout = "split"                # side left is the default
+id = "reply"
+heading = "The reply"
+text = """
+Somebody has answered the pole. A sheet of paper, taped under the lowest sign,
+lists the things that are still allowed. It is longer than all four signs put
+together, and it is the only thing on the pole that anyone stops to read.
+"""
+[[page.media]]
+src = "panels/02.svg"
+alt = "A triangle, point up, in a heavy frame."
+aspect = "1:1"
+
+[[page]]
+layout = "pair"                 # two columns of prose, one heading over both
+id = "week"
+heading = "Monday and Thursday"
+columns = [                     # exactly two markdown blocks; a pair has no text
+'''
+**Monday.** A rule and the thing it applies to, side by side. The sign binds
+because [the check](#walk) still finds a bench on the street.
+''',
+'''
+**Thursday.** The same sign over an empty kerb. Nothing in the street matches
+it now, so [what is still honest](#reply) leaves it out.
+''',
+]
+more = [                        # optional: a line per column, at its foot;
+  "[More on the pole](#pole)",    # "" leaves that foot bare
+  "[More in the reply](#reply)",
+]
+
+[[page]]
+layout = "tree"                 # files beside a preview of the selected one
+id = "walk"
+heading = "What the walk wrote"
+text = """
+One walk a day, one file per question. Select a file for what it is for and the
+first rows it holds.
+"""
+[[page.row]]
+name = "walks/"                 # a trailing slash makes a directory
+depth = 0
+[[page.row]]
+name = "signs.csv"
+depth = 1                       # at most one deeper than the row above
+kind = "per sign"
+size = "6 rows"
+why = "Every sign on the pole each morning, and whether its thing was still there."
+sample = "samples/signs.csv"    # a trimmed copy beside this file
+default = true                  # previewed while nothing is selected
+[[page.row]]
+name = "thu/"
+depth = 1
+[[page.row]]
+name = "walk.json"
+depth = 2
+kind = "per walk"
+size = "1 walk"
+why = "What [the check](#week) kept, and what it dropped."
+sample = "samples/walk.json"
+href = "source/signs.py"        # the preview's name links the real file, beside this one
+[[page.row]]
+name = "photos/"
+depth = 1
+muted = true                    # there, but not the point
+why = "The pictures the other pages hang. Nothing reads them back."
+
+[[page]]
+layout = "single"               # one picture across the column, prose under
+text = """
+The last one is not a prohibition sign at all. It is the bracket the sign used
+to hang from, and the four holes where the bolts were. I photographed it
+anyway. An archive of things that are forbidden should keep a record of the
+day the forbidding stopped.
+"""
+[[page.media]]
+src = "panels/05.svg"
+alt = "Two diagonals crossing inside a frame."
+caption = "The bracket, Saturday."
+aspect = "4:3"
+gallery = false                 # out of the viewer: the picture opens nothing
+
+# A page may carry its own spec rows, under the prose.
+[page.facts]
+"taken" = "Saturday, early"
+"kept" = "yes"
+
+[[page]]
+layout = "single"
+id = "bracket"
+heading = "The bracket, measured"
+text = """
+The bracket, drawn from the holes it left. A drawing is inlined rather than
+linked when the caller passes a reader, so its lines take the page's colours.
+"""
+[[page.media]]
+src = "drawings/plate.svg"         # its elements wear ds-drawing__line, __hidden, __dim
+alt = "A plate with a hole through it, in plan and in front view, 60 wide."
+aspect = "4:3"
+
+[[page]]
+layout = "text"
+id = "markup"
+heading = "The sign, in markup"
+text = """
+A fence is highlighted by its language, and wraps rather than scrolling: it is
+read here, not run.
+
+```html
+<style>
+  .sign { width: 6rem; aspect-ratio: 1; border: 0.6rem solid currentColor;
+          border-radius: 50%; display: grid; place-items: center; font: 700 2rem sans-serif; }
+</style>
+<div class="sign">P</div>
+```
+"""
+
+# --- the build log -----------------------------------------------------------
+# A log entry holds its version and date in a rail while the entry scrolls; its
+# pictures share one height and keep their own shapes, so each needs an aspect.
+# Every picture opens the viewer, which steps through its gallery group only:
+# the pages above are the document's group, these three entries are "bracket".
+
+[[page]]
+layout = "log"
+id = "v1"
+version = 1                     # a whole number, or "N-M" for versions collapsed into one entry
+date = "21 Sep"
+heading = "The bracket, measured again"
+gallery = "bracket"             # this page's pictures form their own viewer group
+text = """
+Calipers on the four holes: 60 mm apart, 6.5 mm through. The plan is a line
+render on white, so the dark scheme turns it negative and its orange stays
+orange.
+"""
+[[page.media]]
+src = "log/bench.svg"
+alt = "A bench under a struck-through circle, in grey."
+aspect = "3:2"
+kind = "photo"                  # photo (default), drawing or shot
+caption = "Where the bracket was"
+[[page.media]]
+src = "log/plan.svg"
+full = "log/plan.svg"           # the large copy the viewer opens; the picture itself without one
+alt = "The bracket in plan: a frame, a ruled line and an orange circle."
+aspect = "16:9"
+kind = "drawing"
+caption = "The plan, the hole in orange"
+caption-style = "prose"
+
+[[page]]
+layout = "log"
+id = "v2"
+version = "2-4"
+date = "22 Sep"
+heading = "Three brackets, one evening"
+gallery = "bracket"
+text = """
+Three versions in one entry: the rail shows the first small beside the last.
+"""
+[[page.media]]
+src = "log/shot.svg"
+alt = "A grey bracket on nothing: the screenshot's ground cleared."
+aspect = "1:1"
+kind = "shot"                   # sits on the mat: white by day, the page at night
+caption-style = "none"
+[[page.media]]
+src = "panels/04.svg"
+alt = "A wide frame split by a horizontal line."
+aspect = "1:1"
+caption = "Side view, the frame cut where the bracket will sit"
+caption-style = "viewer"        # nothing under the picture; the viewer shows it as prose
+
+[[page]]
+layout = "log"
+version = 5
+pending = true                  # the entry still to come: heading and number both muted
+heading = "A bracket that stays"

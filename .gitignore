@@ -1,0 +1,7 @@
+.venv/
+dist/
+__pycache__/
+node_modules/
+.svelte-kit/
+.DS_Store
+.design-sync/

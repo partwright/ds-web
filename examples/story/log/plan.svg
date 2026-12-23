@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="placeholder drawing">
+<rect width="1600" height="900" fill="#ffffff"/>
+<rect x="300" y="250" width="1000" height="400" fill="none" stroke="#111111" stroke-width="4"/>
+<line x1="300" y1="720" x2="1300" y2="720" stroke="#111111" stroke-width="2"/>
+<circle cx="800" cy="450" r="90" fill="none" stroke="#e8701a" stroke-width="8"/>
+</svg>

@@ -1,0 +1,63 @@
+# Releasing
+
+A version is cut locally first ([consuming.md](consuming.md#releasing)): bump, date, `git tag`.
+Consumers on this machine build on that tag at once. Publishing it to GitHub is a second, separate
+step, run when a build elsewhere needs the tag or a stranger should see it.
+
+Built here and uploaded with `gh`, not by CI: the gate and both builds take about a minute on a
+workstation, where a runner's cold `npm ci` costs more than the work. CI
+([`check.yml`](../.github/workflows/check.yml)) only repeats the gate and the build from the
+lockfile, on every push and by hand for a tag, as the clean-room check.
+
+## Two histories
+
+GitHub never sees this checkout's `main`. Its history before 1.14.0 carried working files that were
+never meant to be public, and rewriting `main` here would fork it on every machine labsync keeps in
+step: a diverged main checkout is a refusal there, not something it resolves. So `main` and the
+v1.0.0 to v1.13.0 tags stay local and on the private mirror, and the public history is the local
+branch `public`: one commit per release, each holding exactly its tag's tree, the first with no
+parent. `publish.sh` makes that commit with `git commit-tree`, pushes it as GitHub's `main` and as
+the tag there; the local tag stays on its `main` commit, so nothing a consumer pinned moves.
+
+Never `git push origin main` or an old tag: GitHub refuses the first as a non-fast-forward, and the
+second would publish the old history. `partlab push` holds this checkout, since `main` has no
+upstream.
+
+## LFS
+
+`screenshots/*.png` live in Git LFS (`.gitattributes`): 15 review shots, about 14 MB, that only a
+person reads. Nothing that builds or consumes the system reads them, so `publish.sh` and
+`scripts/vendor-ds.sh` clone with `GIT_LFS_SKIP_SMUDGE=1`, and a machine without git-lfs gets a
+working tree with pointers in their place. `publish.sh` runs `git lfs push origin` itself, since the
+checkout has no git-lfs pre-push hook; labsync carries the objects to the mirror on its own.
+
+## Steps
+
+1. The version is tagged locally, `package.json` says it, and `CHANGELOG.md` has its `##
+   X.Y.Z - <date>` section, which becomes the release notes.
+2. `./publish.sh --dry-run X.Y.Z`: every check as a warning, then the build; assets in
+   `dist/release/vX.Y.Z/`.
+3. `./publish.sh X.Y.Z`: refuses a missing local tag, a dirty tree, another branch than `main`, a
+   version `package.json` does not hold, a missing CHANGELOG section, an origin other than
+   `partwright/ds-web`, a GitHub tag on another commit, or an existing release. It moves `public` to
+   the release's commit, pushes the LFS objects, then GitHub's `main` and the tag atomically, and
+   runs `gh release create --verify-tag`. A run that failed after the push reuses that commit.
+4. `gh workflow run check.yml -f tag=vX.Y.Z` for the clean-room check of the tag.
+
+A published tag is never moved or deleted: a fix is the next version.
+
+## What a release holds
+
+The build runs in a fresh clone of the tag's commit, `npm ci` and `./check.sh` first, so the assets
+are the tag's tree and nothing else the checkout holds.
+
+- `ds-web-X.Y.Z.tar.gz`: the source at the tag with `dist/ds.css`, `dist/ds.js` and
+  `dist/ssr/render.js` built, the review screenshots left out. What `scripts/vendor-ds.sh` caches,
+  without `node_modules`. `npm ci --omit=dev --ignore-scripts` is enough for `ds render`, `ds
+  tokens` and `ds lint`; `ds build` needs the full `npm ci`, since it runs Vite.
+- `ds-web-X.Y.Z-static.tar.gz`: what `dist.sh` writes, for a page that links the files: `ds.css`,
+  `ds.js`, `theme-*.css`, the reference page and the story specimen.
+- `SHA256SUMS`: both tarballs, `<sha>  <name>`, as `shasum -a 256 -c` reads it.
+
+The tarballs are not byte-reproducible (tar records mtimes), so the CI check gates the tag rather
+than comparing hashes.

@@ -1,0 +1,101 @@
+# The style, and what it refuses
+
+## What it is called
+
+The lineage is the **International Typographic Style** - Swiss modernism: a grid, one family, flush
+left, no ornament, and hierarchy carried by size and weight rather than by decoration. Museums speak
+it today, and two of them are the references here: GES-2 and Garage run huge display type against
+hairline rules and flat colour blocks, with no cards, shadows or rounded corners.
+
+Crossed into that is the **spec-sheet register**: monospace, uppercase labels, key/value rows,
+numbers left where you can read them. A datasheet, used deliberately.
+
+Neither has any use for a gradient.
+
+## Every sheet
+
+- **One face does the work of three.** A heading is the same family, larger and tracked tighter.
+  Where a second face would separate a label from a sentence, weight, uppercase and tracking do it.
+- **A hairline, never a card.** Things are divided by a drawn line on a continuous sheet, not by
+  floating on a raised rectangle. Radius defaults to zero; a theme may set it, only on what floats
+  clear of its surroundings: a control, a code well, a chip. Rounding a cut in a continuous surface
+  turns the sheet into a tray of loose tiles.
+- **Panels never bleed into each other.** Where two parts with different jobs meet, an edge or a
+  change of ground says so. What stays while the rest scrolls, or floats above it, has both.
+- **Solid divides, dotted relates.** A solid hairline is an edge between two things. A dotted one is
+  a link between them, or a thing not settled: pending, inferred, proposed. Never chosen for looking
+  lighter.
+- **A mark is on the thing, not on each of its parts.** A container whose every child restates the
+  mark stops reading as a mark and starts reading as a texture.
+- **One fill.** The accent is a block of colour, at most one large area of it. Everything else is
+  ink on paper. On a screen of controls it is the main action, so a selection never wears it.
+- **Colour is never the only signal.** Links are underlined; a state is a small square, filled by
+  state, beside its word. The monotone theme has no hue to spend.
+- **Loud only where it matters.** A tint stands behind a state that needs someone, failed or a
+  warning, and behind no other. When every row has a block, none of them is seen.
+- **A box round a word means "press me".** So does an underline, and nothing else wears either: a
+  state in a border is drawn exactly like a button. What acts inverts when touched or pointed at;
+  what does not sits still.
+- **A label is nearest to what it names.** Beside its content where there is width, in a column that
+  does not move between rows: that one vertical edge holds a long page together. Above it where
+  there is not, closer to its own control than to the one before.
+- **It starts in the warm pair**, the system choosing light or dark. Black and white are offered.
+- **Panels are pinned to the bottom**, so blocks holding two words and twenty land on one baseline.
+- **Negative leading and tracking above a certain size.** Paragraph spacing reads as a gap there.
+- **Highlighting is six roles, not sixteen**: a word the language owns, a thing being named, literal
+  text, a number, a comment, punctuation. Weight and slant carry as much of it as colour.
+
+## A sheet that is operated
+
+A reader gives a sheet minutes. Someone operating one gives it seconds, often with one thumb while
+doing something else. A screen of controls keeps every rule above and adds these, on any platform.
+
+- **Density is one number.** Dense, normal or roomy: 36, 44 or 52 units for anything tapped, with
+  text and spacing multiplied alike and hairlines left alone. No text is under 10. An app asks at
+  first run, starting from normal, keeps it in settings, and does not read the system's text size.
+  So every screen has to hold at roomy.
+- **A screen belongs to what it was opened for.** A form is read as a text, so the text fills it;
+  what is needed now and then, a state, a source, an option, waits behind a tap on the thing it
+  changes.
+- **Long is cut by meaning, not scrolled.** What outgrows a few screens becomes sections with names,
+  each done and ticked off alone, and the whole is shown once at the end.
+- **Read above, tapped below.** On a phone the top sixth holds the title and the state, and nothing
+  to tap but Back. Actions stand in one panel at the bottom: always in reach, never moving, on the
+  keyboard when it is open.
+- **A button's colour is its role, never its size.** Ink fill is the main action, a raised tone is
+  any other, red destroys. Prefer one main action on a screen. A choice is not an action: what is
+  selected is bold with a bar.
+- **Nothing jumps.** A change of state never moves or resizes what is there. A message takes a place
+  kept for it, a button changes its word inside its own box, an explanation floats over the rows.
+  Focus inks a field's edge, doubled inward. Only a section opened by hand, or a new density, moves
+  things.
+- **Every mistake has a way back.** What can be undone happens at once, and its button becomes Undo
+  in the same place. Only what cannot be undone asks first. So whatever a person can add, they can
+  open, take out and put back: a missing button breaks this rule as surely as a lost text.
+- **An icon comes with its word.** The word may go where space is short and the icon is known; a
+  long press, or a resting pointer, then says it. Back and close never need one.
+- **On a phone only the main action is a button of text.** Every other is an icon with its name
+  under it. Text stays where no icon is honest, and for the yes or no to a question.
+- **The buttons of a screen are cut to one measure.** Every icon button is a square of the same
+  size, 40, 48 or 56 dp by density, and a button of text is exactly as tall. The name stands under
+  the square and never sets its size: one or two short words. What needs more is said in the toast,
+  which may be longer than the name.
+- **A toolbar's buttons have no border.** The bar is already their panel, with an edge of its own,
+  so a box around each only adds lines. The icon stands on the bar's ground, the place to tap stays
+  a full square, and a press shows as on any button.
+- **A setting says what it does**, in one line under its name, about 25 characters. The rest goes
+  behind a (?) with its own place to tap.
+- **Rows by line, groups by space.** A hairline divides the rows of a group, a gap and a label
+  divide groups. Rows of one group share a height: if one wraps, all grow.
+
+## What it refuses
+
+Shadows. Gradients. Glass. Animation that is not a state change. A second accent used decoratively.
+Filled pills. An icon nobody can name. Anything that would look at home in a SaaS dashboard.
+
+## Why it is a separate project
+
+A style you can only describe is applied inconsistently. Here [`themes/`](../themes) holds the
+values, [`src/components/`](../src/components) the vocabulary, the reference page draws every part,
+and [`ds lint`](../src/lint/consumer.js) fails any project that quietly does something else. How a
+project hangs off it: [consuming.md](consuming.md).

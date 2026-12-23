@@ -1,0 +1,155 @@
+# Catppuccin, mapped onto the colour roles.
+#
+# Latte is the light scheme and Mocha the dark one. The mapping is the
+# interesting part, because Catppuccin spends 26 names where this system
+# spends 16, and the reduction has to keep the three ladders it separates:
+# grounds (base, mantle, crust), surfaces (surface0..2) and inks
+# (text, subtext0, overlay1). Everything else collapses into the accent and
+# the three state colours.
+#
+# This theme also carries different faces, which is the other half of what a
+# theme is here: nothing outside this file mentions a typeface.
+
+[meta]
+name = "catppuccin"
+label = "Catppuccin"
+default-scheme = "system"
+order = 1
+
+[font]
+mono = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace"
+sans = "Inter, ui-sans-serif, system-ui, sans-serif"
+display = "Inter, ui-sans-serif, system-ui, sans-serif"
+weight-text = 400
+weight-label = 500
+weight-strong = 600
+
+[type]
+base = "1rem"
+scale = 1.25
+measure = "68ch"
+leading = 1.6
+label-size = "0.7rem"
+label-track = "0.06em"
+display-track = "-0.03em"
+display-leading = 0.95
+
+[space]
+step = "0.25rem"
+gutter-min = "1rem"
+gutter-ideal = "3vw"
+gutter-max = "2rem"
+sheet-max = "72rem"
+# Between grid columns, wider than the gutter.
+gutter-col-min = "1.5rem"
+gutter-col-ideal = "4vw"
+gutter-col-max = "3.5rem"
+# A ruled label grid's row, and the row an opening's title stands on.
+label-row = "8.75rem"
+title-row = "16rem"
+
+[shape]
+radius = "6px"
+hairline = "1px"
+dot = "2px"
+dot-pitch = "6px"
+
+# Paper noise over the sheet: one inline SVG, laid on the ink. It darkens a
+# light sheet and lifts a dark one; the build picks the pair by each scheme's
+# computed ground, so an extra scheme needs no entry here.
+[grain]
+image = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E"
+opacity-light = 0.22
+opacity-dark = 0.14
+blend-light = "multiply"
+blend-dark = "screen"
+
+# Latte. Three deviations from the published flavour, all forced by the
+# contrast floors in src/tokens and all in the same direction - Latte's
+# accents are tuned for large type on white, and this system puts them in
+# tags and links at 0.7rem. yellow #df8e1d and green #40a02b land near 2:1
+# and 3:1 on base, so warn and ok take a darkened step instead. warn and danger
+# go further down than their own floor needs: a state that needs someone is a
+# word on a tint of itself, and under the published red (4.80:1 on base) that
+# tint had to stop at 4%, too weak to see. These are the lightest two that keep
+# the word at 4.5:1 on the full 16% over base and mantle, hue and saturation
+# kept.
+[palette.light]
+bg = "#eff1f5"          # base
+surface = "#e6e9ef"     # mantle
+surface-hover = "#e1e4eb"   # not a Catppuccin value: Latte has no step between mantle and crust
+raised = "#dce0e8"      # crust
+line = "#bcc0cc"        # surface1
+line-soft = "#ccd0da"   # surface0
+text = "#4c4f69"        # text
+muted = "#5c5f77"       # subtext1
+faint = "#7c7f93"       # overlay2
+accent = "#1e66f5"      # blue
+accent-ink = "#ffffff"   # not a Catppuccin value: base on this blue is 4.34:1
+band = "#4c4f69"
+band-ink = "#eff1f5"
+ok = "#2c6d1e"          # green, darkened
+warn = "#7e4f08"        # yellow, darkened
+danger = "#ac0c2f"      # red, darkened
+# A cleared screenshot's ground: white paper in a light scheme, the page in a dark one.
+mat = "#ffffff"
+
+[palette.dark]
+bg = "#1e1e2e"          # base
+surface = "#313244"     # surface0
+surface-hover = "#3a3c50"   # between surface0 and surface1
+raised = "#45475a"      # surface1
+line = "#585b70"        # surface2
+line-soft = "#45475a"   # surface1
+text = "#cdd6f4"        # text
+muted = "#a6adc8"       # subtext0
+faint = "#7f849c"       # overlay1
+accent = "#89b4fa"      # blue
+accent-ink = "#1e1e2e"  # base, on the blue fill
+band = "#181825"        # mantle
+band-ink = "#cdd6f4"
+ok = "#a6e3a1"          # green
+warn = "#f9e2af"        # yellow
+danger = "#f38ba8"      # red
+mat = "#1e1e2e"
+
+[code]
+keyword-weight = 500
+comment-style = "italic"
+string-style = "normal"
+
+# Catppuccin's own editor mapping, reduced from eight hues to six roles:
+# mauve keywords, blue names, green strings, peach numbers, overlay comments.
+# Every Latte accent is darkened here. Catppuccin tunes its accents against
+# base, and a code well is crust - two steps down - where the published mauve
+# lands at 4.09:1 and the published green at 2.53:1. Hue and saturation are
+# kept; only lightness moves, and only as far as the floor.
+[syntax.light]
+keyword = "#7e29ee"     # mauve, darkened
+name = "#0a54e8"        # blue, darkened
+string = "#2d701e"      # green, darkened
+number = "#a44408"      # peach, darkened
+comment = "#797c91"     # overlay2
+punct = "#5e6174"       # subtext0, darkened
+
+[syntax.dark]
+keyword = "#cda9f7"     # mauve
+name = "#92bafa"        # blue, lightened a shade
+string = "#a6e3a1"      # green
+number = "#fab387"      # peach
+comment = "#9399b2"     # overlay2
+punct = "#b1b7cf"       # subtext0, lightened
+
+# Who speaks in a demo. Published values, unmoved: the build only mixes them
+# into the page and the hairline, so no floor holds the hue itself.
+[voice.light]
+1 = "#1e66f5"     # blue
+2 = "#fe640b"     # peach
+3 = "#8839ef"     # mauve
+4 = "#179299"     # teal
+
+[voice.dark]
+1 = "#89b4fa"     # blue
+2 = "#fab387"     # peach
+3 = "#cba6f7"     # mauve
+4 = "#94e2d5"     # teal

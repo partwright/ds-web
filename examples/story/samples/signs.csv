@@ -1,0 +1,7 @@
+day,pole,rule,applies_to,still_there
+mon,corner,no sitting,bench,yes
+mon,corner,no ball games,lawn,yes
+thu,corner,no sitting,bench,no
+thu,corner,no ball games,lawn,yes
+fri,corner,no dogs off the lead after dusk,lawn,yes
+sat,corner,no sitting,bench,no

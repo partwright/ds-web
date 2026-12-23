@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A placeholder three-view drawing: a plate with a through hole, in plan and front. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120mm" height="90mm">
+<g class="ds-drawing__line">
+<rect x="10" y="10" width="60" height="40"/>
+<circle cx="40" cy="30" r="8"/>
+<rect x="10" y="62" width="60" height="10"/>
+</g>
+<g class="ds-drawing__hidden">
+<line x1="32" y1="62" x2="32" y2="72"/>
+<line x1="48" y1="62" x2="48" y2="72"/>
+</g>
+<g class="ds-drawing__dim">
+<line x1="10" y1="82" x2="70" y2="82"/>
+<path d="M10 82 l4 -1.5 v3 z M70 82 l-4 -1.5 v3 z"/>
+<text x="40" y="80" font-size="5" text-anchor="middle">60</text>
+</g>
+</svg>

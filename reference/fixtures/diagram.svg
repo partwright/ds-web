@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 190">
+  <defs>
+    <marker id="ref-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            orient="auto-start-reverse">
+      <path class="ds-diagram__head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="ref-arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            orient="auto-start-reverse">
+      <path class="ds-diagram__head ds-diagram__success" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <rect class="ds-diagram__group" x="4" y="4" width="196" height="142" rx="4"/>
+  <text class="ds-diagram__muted" x="14" y="22">the explainer</text>
+
+  <rect class="ds-diagram__box" x="20" y="34" width="164" height="44"/>
+  <text class="ds-diagram__title" x="32" y="54">pages</text>
+  <text class="ds-diagram__muted ds-diagram__mono" x="32" y="70">content/*.md</text>
+
+  <rect class="ds-diagram__box" x="20" y="90" width="164" height="44"/>
+  <text class="ds-diagram__title" x="32" y="110">demos, files</text>
+  <text class="ds-diagram__muted ds-diagram__mono" x="32" y="126">demo.js, tree.toml</text>
+
+  <rect class="ds-diagram__box ds-diagram__box--strong" x="250" y="56" width="120" height="44"/>
+  <text class="ds-diagram__title" x="264" y="83">ds render</text>
+
+  <rect class="ds-diagram__box" x="420" y="56" width="132" height="44"/>
+  <text class="ds-diagram__title" x="432" y="76">index.html</text>
+  <text class="ds-diagram__muted" x="432" y="92">one file, offline</text>
+
+  <path class="ds-diagram__edge" d="M184,56 C220,56 220,70 248,72" marker-end="url(#ref-arrow)"/>
+  <path class="ds-diagram__edge" d="M184,112 C220,112 220,86 248,84" marker-end="url(#ref-arrow)"/>
+  <path class="ds-diagram__edge ds-diagram__success" d="M370,78 L418,78" marker-end="url(#ref-arrow-ok)"/>
+  <path class="ds-diagram__edge ds-diagram__edge--soft" d="M370,92 C395,130 470,130 486,102"
+        marker-end="url(#ref-arrow)"/>
+  <text class="ds-diagram__muted" x="394" y="140">parts.json</text>
+
+  <line class="ds-diagram__lifeline" x1="20" y1="166" x2="540" y2="166"/>
+  <line class="ds-diagram__edge ds-diagram__fail" x1="20" y1="178" x2="60" y2="178"/>
+  <text class="ds-diagram__fail" x="68" y="182">refused</text>
+  <line class="ds-diagram__edge ds-diagram__neutral" x1="160" y1="178" x2="200" y2="178"/>
+  <text class="ds-diagram__neutral" x="208" y="182">highlighted</text>
+  <text class="ds-diagram__success" x="330" y="182">built</text>
+</svg>

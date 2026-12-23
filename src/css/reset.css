@@ -1,0 +1,108 @@
+/* The little of a reset that is still worth having. Not a normalise: the
+   browser's defaults are mostly right now, and the ones that are not are
+   the ones that fight a grid. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The page's own ground and ink, so nothing a component draws sits on the browser's white. */
+body {
+  background: var(--ds-bg);
+  color: var(--ds-text);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-size-base);
+  font-weight: var(--ds-weight-text);
+  line-height: var(--ds-leading);
+  -webkit-font-smoothing: antialiased;
+  /* A pasted address or digest breaks where it must rather than widening the page. */
+  overflow-wrap: break-word;
+}
+
+/* One focus ring for every control, in the accent: the browser's differs per element. */
+:focus-visible {
+  outline: var(--ds-hairline) solid var(--ds-accent);
+  outline-offset: 2px;
+}
+
+/* The field being typed in: its edge is the ink and twice as thick, drawn over the edge and
+   inwards, so nothing moves. Here and not in each field, so a demo's bare input has it too. */
+:is(input, textarea, select):not([type="checkbox"], [type="radio"], [type="range"]):focus {
+  outline: calc(2 * var(--ds-hairline)) solid currentcolor;
+  outline-offset: calc(-2 * var(--ds-hairline));
+}
+
+/* A refused value keeps the danger ink. */
+:is(input, textarea, select)[aria-invalid="true"]:not([type="checkbox"], [type="radio"], [type="range"]):focus {
+  outline-color: var(--ds-danger);
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+pre,
+figure,
+blockquote,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+
+ul[class],
+ol[class] {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* The hand means "this acts", on every control and on nothing else. The
+   browser gives it to a link but not to a button, a select or a summary, so
+   left alone the same page points at some controls and not at others. */
+a[href],
+button:not(:disabled),
+select:not(:disabled),
+summary,
+label[for],
+[role="button"] {
+  cursor: pointer;
+}
+
+/* A hairline is the system's only border, so it is never a rounded one, and
+   it is never two pixels because a panel happened to sit beside another. */
+hr {
+  border: 0;
+  border-top: var(--ds-hairline) solid var(--ds-line);
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

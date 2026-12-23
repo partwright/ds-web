@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            orient="auto-start-reverse">
+      <path class="d-head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <rect class="d-group" x="4" y="4" width="196" height="142" rx="4"/>
+  <text class="d-muted" x="14" y="22">the explainer</text>
+
+  <rect class="d-box" x="20" y="34" width="164" height="44"/>
+  <text class="d-title" x="32" y="54">pages</text>
+  <text class="d-muted d-mono" x="32" y="70">content/*.md</text>
+
+  <rect class="d-box" x="20" y="90" width="164" height="44"/>
+  <text class="d-title" x="32" y="110">demos, files</text>
+  <text class="d-muted d-mono" x="32" y="126">demos.js, tree.toml</text>
+
+  <rect class="d-box d-box--strong" x="250" y="56" width="120" height="44"/>
+  <text class="d-title" x="264" y="83">kit build</text>
+
+  <rect class="d-box" x="420" y="56" width="132" height="44"/>
+  <text class="d-title" x="432" y="76">index.html</text>
+  <text class="d-muted" x="432" y="92">one file, offline</text>
+
+  <path class="d-edge" d="M184,56 C220,56 220,70 248,72" marker-end="url(#arrow)"/>
+  <path class="d-edge" d="M184,112 C220,112 220,86 248,84" marker-end="url(#arrow)"/>
+  <path class="d-edge" d="M370,78 L418,78" marker-end="url(#arrow)"/>
+  <path class="d-edge d-edge--soft" d="M370,92 C395,130 470,130 486,102"
+        marker-end="url(#arrow)"/>
+  <text class="d-muted" x="394" y="140">parts.json</text>
+</svg>

@@ -1,0 +1,2 @@
+# The review shots: about 14 MB that only a person reads; a consumer clones without them.
+screenshots/*.png filter=lfs diff=lfs merge=lfs -text

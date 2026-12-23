@@ -1,0 +1,89 @@
+{
+  "title": "Pump house",
+  "place": "north well",
+  "refresh": 5,
+  "notice": { "label": "saved", "text": "Flow limit changed; the controller restarts.", "tone": "ok" },
+  "readouts": [
+    {
+      "title": "Controller",
+      "href": "/controller",
+      "state": { "text": "running", "tone": "ok" },
+      "rows": [["uptime", "4 d 02:11"], ["firmware", "2.8.1"], ["load", "71 %", "warn"]],
+      "actions": [{ "action": "/restart", "label": "Restart" }]
+    },
+    {
+      "title": "Pumps",
+      "state": { "text": "2 of 3", "tone": "warn" },
+      "tags": [
+        { "text": "north", "action": "/pumps/north", "pressed": true },
+        { "text": "south", "action": "/pumps/south", "pressed": false },
+        { "text": "spare", "tone": "danger" },
+        { "text": "idle" }
+      ],
+      "actions": [{ "action": "/pumps/stop", "label": "Stop all", "tone": "danger" }]
+    },
+    { "title": "Tank", "rows": [["level", "3.2 m"], ["inflow", "12 l/s", "ok"], ["alarm", "none", "danger"]] },
+    {
+      "title": "Valves",
+      "state": { "text": "ok", "tone": "ok" },
+      "lists": [
+        {
+          "title": "North field",
+          "items": [
+            {
+              "text": "Main",
+              "href": "/valves/main",
+              "note": "open since 09:14",
+              "choice": { "action": "/valves/main/flow", "name": "flow", "label": "flow", "options": [["low", "low"], ["full", "full"]] },
+              "toggle": { "action": "/valves/main/toggle", "label": "open", "pressed": true }
+            },
+            { "text": "Bypass", "toggle": { "action": "/valves/bypass/toggle", "label": "shut", "pressed": false } }
+          ]
+        },
+        { "items": [{ "text": "Drain", "value": "stuck", "tone": "danger" }] }
+      ],
+      "prompt": { "action": "/valves/say", "name": "text", "placeholder": "a command", "submit": "Send" }
+    }
+  ],
+  "knobs": {
+    "action": "/knobs",
+    "submit": "Save and restart",
+    "note": "The controller is away for ten seconds.",
+    "groups": [
+      {
+        "title": "Notes",
+        "wide": true,
+        "knobs": [{ "name": "notes", "label": "Operator notes", "kind": "area", "value": "", "placeholder": "Nothing noted.", "rows": 3 }]
+      },
+      {
+        "title": "Flow",
+        "knobs": [
+          { "name": "limit", "label": "Limit, l/s", "kind": "number", "value": 14, "min": 1, "max": 40, "hint": "Above this the spare pump starts." },
+          { "name": "auto", "label": "Start the spare by itself", "kind": "switch", "value": true },
+          { "name": "mode", "label": "Mode", "kind": "choice", "value": "eco", "options": [["eco", "eco"], ["full", "full"]] },
+          { "name": "name", "label": "Station name", "kind": "text", "value": "north well", "disabled": true }
+        ]
+      }
+    ]
+  },
+  "folds": [
+    {
+      "id": "log",
+      "title": "Log",
+      "live": true,
+      "open": true,
+      "blocks": [
+        { "kind": "table", "head": ["time", "event", "detail"], "rows": [["09:14", "start", "north pump <on>"], ["09:20", "level", "3.2 m"]] }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "About",
+      "blocks": [
+        { "kind": "spec", "rows": [["site", "north well"], ["serial", "PH-0042"]] },
+        { "kind": "text", "text": "Readings older than a minute dim." },
+        { "kind": "form", "form": { "action": "/test", "submit": "Run a test cycle" } }
+      ]
+    }
+  ]
+}

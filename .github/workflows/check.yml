@@ -1,0 +1,36 @@
+# The clean-room check: a fresh runner installs from the lockfile, gates and builds. Releases are
+# built and uploaded from a workstation by publish.sh (docs/releasing.md); this publishes nothing.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: a published tag to check instead of the branch, such as v1.13.0
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install from the lockfile
+        run: npm ci
+      - name: Gate
+        run: ./check.sh
+      - name: Build
+        env:
+          LAB_DIST: ${{ runner.temp }}/dist
+        run: ./dist.sh

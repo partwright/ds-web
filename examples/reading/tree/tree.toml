@@ -1,0 +1,50 @@
+# The example's folder tree, by hand: one [[row]] per line, in display order. `sample` is a file
+# beside this one; `read` names a key of the explainer's `files`, which the preview's name opens;
+# `href` is the same for a tracked source file, relative to this one, as `path#L1-L5`.
+
+[[row]]
+name = "run/"
+depth = 0
+
+[[row]]
+name = "manifest.json"
+depth = 1
+kind = "manifest"
+size = "1 KB"
+sample = "manifest.json"
+read = "manifest.json"
+default = true
+why = "Written last, so its presence means the CSVs beside it are complete."
+
+[[row]]
+name = "areas.csv"
+depth = 1
+kind = "per shape"
+size = "3 rows"
+sample = "areas.csv"
+read = "areas.csv"
+why = "One row per shape and its area; the chart reads it back."
+
+[[row]]
+name = "shapes.py"
+depth = 1
+kind = "source"
+sample = "shapes.txt"
+href = "../src/python/shapes.py#L10-L19"
+why = "An href row: the preview's name opens those lines of a tracked file."
+
+[[row]]
+name = "logs/"
+depth = 1
+
+[[row]]
+name = "build.log"
+depth = 2
+kind = "log"
+sample = "build.log"
+why = "What the run printed; nothing reads it."
+
+[[row]]
+name = "... 12 more logs"
+depth = 2
+muted = true

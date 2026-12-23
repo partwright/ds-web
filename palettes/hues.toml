@@ -1,0 +1,35 @@
+# Seed hues for marks and tinted icons. Not a theme: build.py never reads this file, and no
+# token or class comes from it. A consumer (iconoclast's palette mode) keeps each seed's hue and
+# chroma and moves lightness to its own target, so the hex values are starting points.
+#
+# Picked to stay apart: every pair keeps an OKLab distance of about 0.08 or more, below which two
+# marks side by side read as one colour. `order` is the hand-out order when only some are wanted.
+
+order = [
+  "blue", "orange", "green", "violet", "rose", "teal", "ochre", "grey",
+  "jade", "red", "orchid", "cobalt", "magenta", "purple", "olive", "lavender",
+  "amber", "mauve", "umber", "cerulean",
+]
+
+[hues]
+blue = "#4C6CAC"
+orange = "#B46830"
+green = "#509C74"
+violet = "#7C64A4"
+rose = "#C0567A"
+teal = "#3E8E9E"
+ochre = "#B08A2E"
+grey = "#6B7280"
+jade = "#009E73"
+red = "#E5554C"
+# Picked greedily for max-min distance from the rest, not from any brand.
+orchid = "#DA55D3"
+cobalt = "#1C73FD"
+magenta = "#BF057E"
+purple = "#863FC5"
+olive = "#4A6E17"
+lavender = "#907EDF"
+amber = "#BE7F00"
+mauve = "#C1768D"
+umber = "#995116"
+cerulean = "#0096C7"

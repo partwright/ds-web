@@ -1,0 +1,13 @@
+# An app's own theme: mono with prose in a sans, as a Russian-language app would want it. It names
+# only what it changes; `ds tokens --themes examples/themes` merges it over mono and validates the
+# result as one theme.
+extends = "mono"
+
+[meta]
+name = "sans"
+label = "Sans"
+order = 10
+
+[font]
+sans = "Inter, ui-sans-serif, system-ui, sans-serif"
+display = "Inter, ui-sans-serif, system-ui, sans-serif"
