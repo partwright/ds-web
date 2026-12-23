@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # Publishes the local tag v<version> to GitHub (docs/releasing.md); the release workflow builds and
-# uploads its assets once the tag lands. GitHub gets no local history: its main is the branch
-# `public`, one parentless-at-first commit per release holding the tag's tree, and its tag names
-# that commit, so the local tag never moves.
-#   publish.sh VERSION            refuse unless every check passes, then snapshot and push
+# uploads its assets once the tag lands. GitHub's main is this checkout's main: the push takes it
+# up to the tag's commit, fast-forward only.
+#   publish.sh VERSION            refuse unless every check passes, then push main and the tag
 #   publish.sh --dry-run VERSION  the checks as warnings, then scripts/release.sh in a worktree
 #                                 of the tag, as the workflow runs it; nothing pushed
 # Dry-run assets land in dist/release/v<version>.
@@ -11,7 +10,6 @@ set -euo pipefail
 cd "$(dirname "$0")"
 REPO=partwright/ds-web
 BRANCH=main
-PUBLIC=public
 
 dry=""
 [ "${1:-}" = "--dry-run" ] && { dry=1; shift; }
@@ -29,7 +27,6 @@ commit=$(git rev-parse -q --verify "refs/tags/$tag^{commit}") || {
   echo "publish: no local tag $tag: cut the release first (docs/consuming.md#releasing)" >&2
   exit 1
 }
-tree=$(git rev-parse "$commit^{tree}")
 git merge-base --is-ancestor "$commit" "$BRANCH" || problems+=("$tag is not on $BRANCH")
 pinned=$(git show "$commit:package.json" | node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(0)).version)')
 [ "$pinned" = "$version" ] || problems+=("package.json at ${commit:0:7} says $pinned")
@@ -44,16 +41,7 @@ listed=$(git ls-remote origin "refs/tags/$tag" "refs/tags/$tag^{}" 2>/dev/null) 
   { echo "publish: origin unreachable" >&2; exit 77; }
 # A peeled line, when present, is the commit an annotated tag names.
 remote=$(awk '{print $1}' <<<"$listed" | tail -1)
-# The public commit: the branch's tip when a failed run already made it, else a new one on top.
-public=$(git rev-parse -q --verify "refs/heads/$PUBLIC" || true)
-if [ -n "$public" ] && [ "$(git rev-parse "$public^{tree}")" = "$tree" ]; then
-  snap=$public
-elif [ -n "$public" ]; then
-  snap=$(git commit-tree "$tree" -p "$public" -m "ds-web: release $version")
-else
-  snap=$(git commit-tree "$tree" -m "ds-web: first public release, $version")
-fi
-[ -z "$remote" ] || [ "$remote" = "$snap" ] || problems+=("$tag on GitHub is ${remote:0:7}, not ${snap:0:7}")
+[ -z "$remote" ] || [ "$remote" = "$commit" ] || problems+=("$tag on GitHub is ${remote:0:7}, not ${commit:0:7}")
 gh release view "$tag" --repo "$REPO" >/dev/null 2>&1 && problems+=("release $tag exists on $REPO")
 [ -n "$dry" ] || gh auth status >/dev/null 2>&1 || problems+=("gh not logged in")
 if [ ${#problems[@]} -gt 0 ]; then
@@ -71,20 +59,19 @@ if [ -n "$dry" ]; then
   trap 'git worktree remove --force "$work/ds" 2>/dev/null || true; rm -rf "$work"' EXIT
   [ -x "$work/ds/scripts/release.sh" ] || { echo "publish: $tag predates scripts/release.sh" >&2; exit 1; }
   "$work/ds/scripts/release.sh" "$version" "$out"
-  echo "publish: dry run, nothing pushed; GitHub's main would be ${snap:0:7}; notes:"
+  echo "publish: dry run, nothing pushed; GitHub's main would be ${commit:0:7}; notes:"
   cat "$out/notes.md"
   exit 0
 fi
 
-git update-ref "refs/heads/$PUBLIC" "$snap" "${public:-}"
 # The objects first, so the push never rests on git-lfs having installed its pre-push hook.
-git lfs push origin "$snap"
-git push --atomic origin "$snap:refs/heads/main" "$snap:refs/tags/$tag"
+git lfs push origin "$commit"
+git push --atomic origin "$commit:refs/heads/main" "$commit:refs/tags/$tag"
 # The run the tag started; GitHub lists it a few seconds after the push.
 run=""
 for _ in 1 2 3 4 5 6 7 8 9 10; do
-  run=$(gh run list --repo "$REPO" --workflow release.yml --commit "$snap" --limit 1 --json url -q '.[0].url' 2>/dev/null || true)
+  run=$(gh run list --repo "$REPO" --workflow release.yml --commit "$commit" --limit 1 --json url -q '.[0].url' 2>/dev/null || true)
   [ -z "$run" ] || break
   sleep 3
 done
-echo "publish: pushed $tag as ${snap:0:7}; the release builds at ${run:-https://github.com/$REPO/actions/workflows/release.yml}"
+echo "publish: pushed $tag as ${commit:0:7}; the release builds at ${run:-https://github.com/$REPO/actions/workflows/release.yml}"

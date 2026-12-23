@@ -14,19 +14,12 @@ built on the Mac on purpose, this build takes about a minute with nothing a cold
 for. [`check.yml`](../.github/workflows/check.yml) repeats the gate and build on every push of
 `main`.
 
-## Two histories
+## One history
 
-GitHub never sees this checkout's `main`. Its history before 1.14.0 carried working files that were
-never meant to be public, and rewriting `main` here would fork it on every machine labsync keeps in
-step: a diverged main checkout is a refusal there, not something it resolves. So `main` and the
-v1.0.0 to v1.13.0 tags stay local and on the private mirror, and the public history is the local
-branch `public`: one commit per release, each holding exactly its tag's tree, the first with no
-parent. `publish.sh` makes that commit with `git commit-tree`, pushes it as GitHub's `main` and as
-the tag there; the local tag stays on its `main` commit, so nothing a consumer pinned moves.
-
-Never `git push origin main` or an old tag: GitHub refuses the first as a non-fast-forward, and the
-second would publish the old history. `partlab push` holds this checkout, since `main` has no
-upstream.
+`main` tracks GitHub's `main`, so every commit on it goes public with the next `partlab push`. The
+history before 1.14.0 carried working files never meant to be public; on 2026-12-23 `main` moved
+onto the squashed public history (1.14.0 as its root) and the old one, with the v0.1.0 to v1.13.0
+tags, went to the archived private repository `partwright/design-system`.
 
 ## LFS
 
@@ -46,9 +39,9 @@ mirror on its own.
    already and never moves.
 3. `./publish.sh X.Y.Z`: refuses a missing local tag, a dirty tree, another branch than `main`, a
    version `package.json` does not hold, a missing CHANGELOG section, an origin other than
-   `partwright/ds-web`, a GitHub tag on another commit, or an existing release. It moves `public` to
-   the release's commit, pushes the LFS objects, then GitHub's `main` and the tag atomically, and
-   prints the release run to watch. A run that failed after the push reuses that commit.
+   `partwright/ds-web`, a GitHub tag on another commit, or an existing release. It pushes the LFS
+   objects, then GitHub's `main` up to the tag's commit and the tag atomically, and prints the
+   release run to watch.
 4. A release run that failed outside the tree (a flake, an outage): `gh run rerun`. A cause in the
    tree: the next version.
 

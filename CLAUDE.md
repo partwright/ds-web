@@ -88,9 +88,8 @@ design system](../CLAUDE.md), beside [`ds-mobile`](../ds-mobile/CLAUDE.md).
 - **Public repository.** Everything here is published: no personal detail, host, address or path
   from a machine; a third-party asset only with a licence that allows redistribution, listed in
   `NOTICE`. A tagged version is published as it stands, so a tag is never moved.
-- **GitHub gets the branch `public` alone**, one commit per release, through `publish.sh`; never
-  push `main` or a tag before v1.14.0 to `origin`
-  ([docs/releasing.md](docs/releasing.md#two-histories)).
+- **`main` is GitHub's `main`**: every commit goes public with the next push, and a release is its
+  tag through `publish.sh` ([docs/releasing.md](docs/releasing.md#one-history)).
 - **`screenshots/` is in Git LFS**; nothing that builds reads it, so clones skip the smudge.
 - Commits: `ds-web: <imperative>`, explicit paths; no tag but a release's, no push.
 
