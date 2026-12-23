@@ -35,7 +35,8 @@ major="$(node -p 'process.versions.node.split(".")[0]')"
 node bin/ds.js tokens
 # The consumers' copy-in script: a real run needs a tag, a clone and an install, so only parse it.
 bash -n scripts/vendor-ds.sh
-npx vitest run --reporter=dot 2>&1 | grep -E "^ +(Test Files|Tests) "
+# No colour: a runner forces it, and the escape codes hide the summary from grep.
+NO_COLOR=1 npx vitest run --reporter=dot 2>&1 | grep -E "^ +(Test Files|Tests) "
 npx eslint . --max-warnings 0
 npx svelte-check --tsconfig ./jsconfig.json --output machine 2>&1 | tail -n 1 | grep -q ' 0 ERRORS 0 WARNINGS ' || {
   npx svelte-check --tsconfig ./jsconfig.json >&2

@@ -1,5 +1,13 @@
 # design-system
 
+## 1.14.1 - 2026-12-23
+
+Nothing for a consumer to change.
+
+- The gate reads vitest's summary on a runner that forces colour, so CI passes on GitHub.
+- Releases publish one commit per version from a local `public` branch; the screenshots live in
+  Git LFS and every clone skips them.
+
 ## 1.14.0 - 2026-12-23
 
 A consumer changes only its `tag`, and takes `scripts/vendor-ds.sh` again outside the lab.

@@ -71,7 +71,7 @@ start=$SECONDS
 # A clone of the commit, so the release is the tag's tree and nothing this checkout holds besides.
 # Without the LFS screenshots: the build never reads them.
 GIT_LFS_SKIP_SMUDGE=1 git clone --quiet --no-local . "$work/ds"
-git -C "$work/ds" -c advice.detachedHead=false checkout --quiet "$commit"
+GIT_LFS_SKIP_SMUDGE=1 git -C "$work/ds" -c advice.detachedHead=false checkout --quiet "$commit"
 (cd "$work/ds" && npm ci --silent && ./check.sh && LAB_DIST="$work/static/ds-web-$version-static" ./dist.sh)
 
 # The source with the renderer built: what scripts/vendor-ds.sh caches, without node_modules.
@@ -95,7 +95,7 @@ if [ -n "$dry" ]; then
 fi
 
 git update-ref "refs/heads/$PUBLIC" "$snap" "${public:-}"
-# The objects first: this checkout has no git-lfs pre-push hook, and labsync wants none.
+# The objects first, so the push never rests on git-lfs having installed its pre-push hook.
 git lfs push origin "$snap"
 git push --atomic origin "$snap:refs/heads/main" "$snap:refs/tags/$tag"
 printf '%s\n\nAssets checked by SHA256SUMS; docs/releasing.md says what each holds.\n' "$notes" >"$out/notes.md"

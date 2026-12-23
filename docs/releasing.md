@@ -28,8 +28,9 @@ upstream.
 `screenshots/*.png` live in Git LFS (`.gitattributes`): 15 review shots, about 14 MB, that only a
 person reads. Nothing that builds or consumes the system reads them, so `publish.sh` and
 `scripts/vendor-ds.sh` clone with `GIT_LFS_SKIP_SMUDGE=1`, and a machine without git-lfs gets a
-working tree with pointers in their place. `publish.sh` runs `git lfs push origin` itself, since the
-checkout has no git-lfs pre-push hook; labsync carries the objects to the mirror on its own.
+working tree with pointers in their place. `publish.sh` runs `git lfs push origin` before the push
+rather than rely on the pre-push hook git-lfs installs by itself; labsync carries the objects to the
+mirror on its own.
 
 ## Steps
 
