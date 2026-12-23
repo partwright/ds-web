@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# The GitHub release v<version>, built on this machine and uploaded with gh (docs/releasing.md):
-# a clean clone of the local tag is gated and built, its two tarballs and one SHA256SUMS go up with
-# the CHANGELOG's section as the notes. GitHub gets no local history: its main is the branch
+# Publishes the local tag v<version> to GitHub (docs/releasing.md); the release workflow builds and
+# uploads its assets once the tag lands. GitHub gets no local history: its main is the branch
 # `public`, one parentless-at-first commit per release holding the tag's tree, and its tag names
 # that commit, so the local tag never moves.
-#   publish.sh VERSION            refuse unless every check passes, then build, push, upload
-#   publish.sh --dry-run VERSION  the checks as warnings and the build; no commit, push or upload
-# Assets land in dist/release/v<version>.
+#   publish.sh VERSION            refuse unless every check passes, then snapshot and push
+#   publish.sh --dry-run VERSION  the checks as warnings, then scripts/release.sh in a clean clone
+#                                 of the tag, as the workflow runs it; nothing pushed
+# Dry-run assets land in dist/release/v<version>.
 set -euo pipefail
 cd "$(dirname "$0")"
 REPO=partwright/ds-web
@@ -18,7 +18,7 @@ dry=""
 version=${1:?usage: publish.sh [--dry-run] VERSION}
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "publish: $version is not X.Y.Z" >&2; exit 2; }
 tag=v$version
-for tool in gh git node npm shasum tar; do
+for tool in gh git git-lfs node; do
   command -v "$tool" >/dev/null || { echo "publish: $tool not installed" >&2; exit 77; }
 done
 
@@ -62,35 +62,18 @@ if [ ${#problems[@]} -gt 0 ]; then
   echo "publish: dry run goes on; a real run stops here" >&2
 fi
 
-out=$PWD/dist/release/$tag
-work=$(mktemp -d)
-trap 'rm -rf "$work"' EXIT
-rm -rf "$out" && mkdir -p "$out"
-start=$SECONDS
-
-# A clone of the commit, so the release is the tag's tree and nothing this checkout holds besides.
-# Without the LFS screenshots: the build never reads them.
-GIT_LFS_SKIP_SMUDGE=1 git clone --quiet --no-local . "$work/ds"
-GIT_LFS_SKIP_SMUDGE=1 git -C "$work/ds" -c advice.detachedHead=false checkout --quiet "$commit"
-(cd "$work/ds" && npm ci --silent && ./check.sh && LAB_DIST="$work/static/ds-web-$version-static" ./dist.sh)
-
-# The source with the renderer built: what scripts/vendor-ds.sh caches, without node_modules.
-src="ds-web-$version"
-git -C "$work/ds" archive --prefix="$src/" "$commit" | tar -x -C "$work"
-# The review shots are LFS pointers here and nothing reads them; the static tarball is the page.
-rm -rf "$work/$src/screenshots"
-mkdir -p "$work/$src/dist"
-cp -R "$work/ds/dist/ds.css" "$work/ds/dist/ds.js" "$work/ds/dist/ssr" "$work/$src/dist/"
-# COPYFILE_DISABLE: no AppleDouble ._ files from a Mac's tar
-COPYFILE_DISABLE=1 tar -C "$work" -czf "$out/$src.tar.gz" "$src"
-COPYFILE_DISABLE=1 tar -C "$work/static" -czf "$out/$src-static.tar.gz" "$src-static"
-assets=("$src.tar.gz" "$src-static.tar.gz")
-(cd "$out" && shasum -a 256 "${assets[@]}" >SHA256SUMS)
-echo "publish: built $tag from ${commit:0:7} in $((SECONDS - start)) s"
-(cd "$out" && ls -l "${assets[@]}" SHA256SUMS && cat SHA256SUMS)
 if [ -n "$dry" ]; then
-  echo "publish: dry run, no commit, push or release; GitHub's main would be ${snap:0:7}; notes:"
-  echo "$notes"
+  out=$PWD/dist/release/$tag
+  work=$(mktemp -d)
+  trap 'rm -rf "$work"' EXIT
+  # A clone of the commit, so the build sees the tag's tree and nothing this checkout holds besides.
+  # Without the LFS screenshots: the build never reads them.
+  GIT_LFS_SKIP_SMUDGE=1 git clone --quiet --no-local . "$work/ds"
+  GIT_LFS_SKIP_SMUDGE=1 git -C "$work/ds" -c advice.detachedHead=false checkout --quiet "$commit"
+  [ -x "$work/ds/scripts/release.sh" ] || { echo "publish: $tag predates scripts/release.sh" >&2; exit 1; }
+  "$work/ds/scripts/release.sh" "$version" "$out"
+  echo "publish: dry run, nothing pushed; GitHub's main would be ${snap:0:7}; notes:"
+  cat "$out/notes.md"
   exit 0
 fi
 
@@ -98,6 +81,11 @@ git update-ref "refs/heads/$PUBLIC" "$snap" "${public:-}"
 # The objects first, so the push never rests on git-lfs having installed its pre-push hook.
 git lfs push origin "$snap"
 git push --atomic origin "$snap:refs/heads/main" "$snap:refs/tags/$tag"
-printf '%s\n\nAssets checked by SHA256SUMS; docs/releasing.md says what each holds.\n' "$notes" >"$out/notes.md"
-(cd "$out" && gh release create "$tag" --repo "$REPO" --verify-tag --title "$tag" \
-  --notes-file notes.md "${assets[@]}" SHA256SUMS)
+# The run the tag started; GitHub lists it a few seconds after the push.
+run=""
+for _ in 1 2 3 4 5 6 7 8 9 10; do
+  run=$(gh run list --repo "$REPO" --workflow release.yml --commit "$snap" --limit 1 --json url -q '.[0].url' 2>/dev/null || true)
+  [ -z "$run" ] || break
+  sleep 3
+done
+echo "publish: pushed $tag as ${snap:0:7}; the release builds at ${run:-https://github.com/$REPO/actions/workflows/release.yml}"

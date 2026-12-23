@@ -31,9 +31,9 @@ design system](../CLAUDE.md), beside [`ds-mobile`](../ds-mobile/CLAUDE.md).
   clone, none links this checkout. A release bumps `version`, dates the CHANGELOG, tags locally and
   pins its consumer; a fix after that is the next version, never a moved tag
   ([docs/consuming.md](docs/consuming.md)).
-- `./publish.sh [--dry-run] X.Y.Z` — the GitHub release of a tag: a clean clone gated and built, a
-  source and a static tarball, `SHA256SUMS`, `gh release create`. Run when the owner asks
-  ([docs/releasing.md](docs/releasing.md)).
+- `./publish.sh [--dry-run] X.Y.Z` — puts a tag on GitHub, where `release.yml` gates, builds and
+  releases it with `scripts/release.sh`; `--dry-run` runs that script locally in a clean clone. Run
+  when the owner asks ([docs/releasing.md](docs/releasing.md)).
 - **A session cuts the release its consumer needs, without asking**, and pushes nothing: a consumer
   on this machine clones the tag from this checkout. It moves only its own consumer's `tag`; the
   rest move when someone works in them. Not while another session has uncommitted work here: the

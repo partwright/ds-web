@@ -4,10 +4,15 @@ A version is cut locally first ([consuming.md](consuming.md#releasing)): bump, d
 Consumers on this machine build on that tag at once. Publishing it to GitHub is a second, separate
 step, run when a build elsewhere needs the tag or a stranger should see it.
 
-Built here and uploaded with `gh`, not by CI: the gate and both builds take about a minute on a
-workstation, where a runner's cold `npm ci` costs more than the work. CI
-([`check.yml`](../.github/workflows/check.yml)) only repeats the gate and the build from the
-lockfile, on every push and by hand for a tag, as the clean-room check.
+`publish.sh` only snapshots the tag and pushes it; the release is built by CI.
+[`release.yml`](../.github/workflows/release.yml) runs on every pushed `v*` tag: it checks out the
+tag, runs [`scripts/release.sh`](../scripts/release.sh) (refusing a version `package.json` or the
+CHANGELOG lacks, then `npm ci`, the gate, both builds, the tarballs, `SHA256SUMS`) and runs `gh
+release create` with the CHANGELOG section as the notes. `publish.sh --dry-run` runs the same script
+in a clean clone of the tag, so a preview and the release cannot drift. Unlike local-llm and
+sysroot, built on the Mac on purpose, this build takes about a minute with nothing a cold runner
+pays extra for. [`check.yml`](../.github/workflows/check.yml) repeats the gate and build on every
+push of `main`.
 
 ## Two histories
 
@@ -36,21 +41,23 @@ mirror on its own.
 
 1. The version is tagged locally, `package.json` says it, and `CHANGELOG.md` has its `##
    X.Y.Z - <date>` section, which becomes the release notes.
-2. `./publish.sh --dry-run X.Y.Z`: every check as a warning, then the build; assets in
-   `dist/release/vX.Y.Z/`.
+2. `./publish.sh --dry-run X.Y.Z`: every check as a warning, then `scripts/release.sh` in a clean
+   clone of the tag; assets in `dist/release/vX.Y.Z/`. Run it: a tag the workflow then fails on is
+   public already and never moves.
 3. `./publish.sh X.Y.Z`: refuses a missing local tag, a dirty tree, another branch than `main`, a
    version `package.json` does not hold, a missing CHANGELOG section, an origin other than
    `partwright/ds-web`, a GitHub tag on another commit, or an existing release. It moves `public` to
    the release's commit, pushes the LFS objects, then GitHub's `main` and the tag atomically, and
-   runs `gh release create --verify-tag`. A run that failed after the push reuses that commit.
-4. `gh workflow run check.yml -f tag=vX.Y.Z` for the clean-room check of the tag.
+   prints the release run to watch. A run that failed after the push reuses that commit.
+4. A release run that failed outside the tree (a flake, an outage): `gh run rerun`. A cause in the
+   tree: the next version.
 
 A published tag is never moved or deleted: a fix is the next version.
 
 ## What a release holds
 
-The build runs in a fresh clone of the tag's commit, `npm ci` and `./check.sh` first, so the assets
-are the tag's tree and nothing else the checkout holds.
+The build runs on the tag's tree alone, a runner's checkout or a fresh clone, `npm ci` and
+`./check.sh` first.
 
 - `ds-web-X.Y.Z.tar.gz`: the source at the tag with `dist/ds.css`, `dist/ds.js` and
   `dist/ssr/render.js` built, the review screenshots left out. What `scripts/vendor-ds.sh` caches,
@@ -60,5 +67,5 @@ are the tag's tree and nothing else the checkout holds.
   `ds.js`, `theme-*.css`, the reference page and the story specimen.
 - `SHA256SUMS`: both tarballs, `<sha>  <name>`, as `shasum -a 256 -c` reads it.
 
-The tarballs are not byte-reproducible (tar records mtimes), so the CI check gates the tag rather
-than comparing hashes.
+The tarballs are not byte-reproducible (tar records mtimes), so a dry run's hashes differ from the
+release's.

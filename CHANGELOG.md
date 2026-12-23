@@ -1,12 +1,19 @@
 # design-system
 
+## 1.14.2 - 2026-12-23
+
+Nothing for a consumer to change.
+
+- Releases are built by GitHub Actions on a pushed tag (`release.yml`, `scripts/release.sh`);
+  `publish.sh` only snapshots the tag and pushes it, and prints the run to watch.
+
 ## 1.14.1 - 2026-12-23
 
 Nothing for a consumer to change.
 
 - The gate reads vitest's summary on a runner that forces colour, so CI passes on GitHub.
-- Releases publish one commit per version from a local `public` branch; the screenshots live in
-  Git LFS and every clone skips them.
+- Releases publish one commit per version from a local `public` branch; the screenshots live in Git
+  LFS and every clone skips them.
 
 ## 1.14.0 - 2026-12-23
 
