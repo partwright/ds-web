@@ -1,5 +1,10 @@
 # design-system
 
+## Unreleased
+
+- `publish.sh --dry-run` builds in a worktree at the tag instead of a clone: no repack of the
+  history, 20 s instead of about 45.
+
 ## 1.14.2 - 2026-12-23
 
 Nothing for a consumer to change.

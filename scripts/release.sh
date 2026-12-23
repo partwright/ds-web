@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The release assets of the tree this script sits in (docs/releasing.md): gated and built, two
 # tarballs, SHA256SUMS and the CHANGELOG's section as notes.md. Run by the release workflow on a
-# pushed tag and by `publish.sh --dry-run` in a clean clone, so both build alike.
+# pushed tag and by `publish.sh --dry-run` in a worktree at the tag, so both build alike.
 #   scripts/release.sh VERSION OUT
 set -euo pipefail
 cd "$(dirname "$0")/.."

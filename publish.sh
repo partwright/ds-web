@@ -4,7 +4,7 @@
 # `public`, one parentless-at-first commit per release holding the tag's tree, and its tag names
 # that commit, so the local tag never moves.
 #   publish.sh VERSION            refuse unless every check passes, then snapshot and push
-#   publish.sh --dry-run VERSION  the checks as warnings, then scripts/release.sh in a clean clone
+#   publish.sh --dry-run VERSION  the checks as warnings, then scripts/release.sh in a worktree
 #                                 of the tag, as the workflow runs it; nothing pushed
 # Dry-run assets land in dist/release/v<version>.
 set -euo pipefail
@@ -65,11 +65,10 @@ fi
 if [ -n "$dry" ]; then
   out=$PWD/dist/release/$tag
   work=$(mktemp -d)
-  trap 'rm -rf "$work"' EXIT
-  # A clone of the commit, so the build sees the tag's tree and nothing this checkout holds besides.
-  # Without the LFS screenshots: the build never reads them.
-  GIT_LFS_SKIP_SMUDGE=1 git clone --quiet --no-local . "$work/ds"
-  GIT_LFS_SKIP_SMUDGE=1 git -C "$work/ds" -c advice.detachedHead=false checkout --quiet "$commit"
+  # A worktree at the commit: the tag's tree alone, sharing this checkout's objects, so nothing is
+  # repacked as a clone would. Without the LFS screenshots: the build never reads them.
+  GIT_LFS_SKIP_SMUDGE=1 git worktree add --quiet --detach "$work/ds" "$commit"
+  trap 'git worktree remove --force "$work/ds" 2>/dev/null || true; rm -rf "$work"' EXIT
   [ -x "$work/ds/scripts/release.sh" ] || { echo "publish: $tag predates scripts/release.sh" >&2; exit 1; }
   "$work/ds/scripts/release.sh" "$version" "$out"
   echo "publish: dry run, nothing pushed; GitHub's main would be ${snap:0:7}; notes:"

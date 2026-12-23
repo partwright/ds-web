@@ -9,10 +9,10 @@ step, run when a build elsewhere needs the tag or a stranger should see it.
 tag, runs [`scripts/release.sh`](../scripts/release.sh) (refusing a version `package.json` or the
 CHANGELOG lacks, then `npm ci`, the gate, both builds, the tarballs, `SHA256SUMS`) and runs `gh
 release create` with the CHANGELOG section as the notes. `publish.sh --dry-run` runs the same script
-in a clean clone of the tag, so a preview and the release cannot drift. Unlike local-llm and
-sysroot, built on the Mac on purpose, this build takes about a minute with nothing a cold runner
-pays extra for. [`check.yml`](../.github/workflows/check.yml) repeats the gate and build on every
-push of `main`.
+in a worktree at the tag, so a preview and the release cannot drift. Unlike local-llm and sysroot,
+built on the Mac on purpose, this build takes about a minute with nothing a cold runner pays extra
+for. [`check.yml`](../.github/workflows/check.yml) repeats the gate and build on every push of
+`main`.
 
 ## Two histories
 
@@ -41,9 +41,9 @@ mirror on its own.
 
 1. The version is tagged locally, `package.json` says it, and `CHANGELOG.md` has its `##
    X.Y.Z - <date>` section, which becomes the release notes.
-2. `./publish.sh --dry-run X.Y.Z`: every check as a warning, then `scripts/release.sh` in a clean
-   clone of the tag; assets in `dist/release/vX.Y.Z/`. Run it: a tag the workflow then fails on is
-   public already and never moves.
+2. `./publish.sh --dry-run X.Y.Z`: every check as a warning, then `scripts/release.sh` in a worktree
+   at the tag; assets in `dist/release/vX.Y.Z/`. Run it: a tag the workflow then fails on is public
+   already and never moves.
 3. `./publish.sh X.Y.Z`: refuses a missing local tag, a dirty tree, another branch than `main`, a
    version `package.json` does not hold, a missing CHANGELOG section, an origin other than
    `partwright/ds-web`, a GitHub tag on another commit, or an existing release. It moves `public` to
