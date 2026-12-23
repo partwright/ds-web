@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- `publish.sh --dry-run` builds in a worktree at the tag instead of a clone: no repack of the
-  history, 20 s instead of about 45.
+- `publish.sh --dry-run` builds in a worktree at the tag instead of a clone, so nothing is repacked;
+  a dry run takes 20 s.
 
 ## 1.14.2 - 2026-12-23
 
