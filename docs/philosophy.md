@@ -71,9 +71,8 @@ doing something else. A screen of controls keeps every rule above and adds these
   any other, red destroys. Prefer one main action on a screen. A choice is not an action: what is
   selected is bold with a bar.
 - **Nothing jumps.** A change of state never moves or resizes what is there. A message takes a place
-  kept for it, a button changes its word inside its own box, an explanation floats over the rows.
-  Focus inks a field's edge, doubled inward. Only a section opened by hand, or a new density, moves
-  things.
+  kept for it, a button changes its word inside its own box. Focus inks a field's edge, doubled
+  inward. Only what is opened by hand, a section or an explanation, or a new density, moves things.
 - **Every mistake has a way back.** What can be undone happens at once, and its button becomes Undo
   in the same place. Only what cannot be undone asks first. So whatever a person can add, they can
   open, take out and put back: a missing button breaks this rule as surely as a lost text.
@@ -81,6 +80,9 @@ doing something else. A screen of controls keeps every rule above and adds these
   long press, or a resting pointer, then says it. Back and close never need one.
 - **On a phone only the main action is a button of text.** Every other is an icon with its name
   under it. Text stays where no icon is honest, and for the yes or no to a question.
+- **A row's actions are bare icons at its end**, with no word and no box: the row says what they act
+  on, and a long press says the name. One that every row shares, a pin or a bin, is never behind a
+  tap on the row.
 - **The buttons of a screen are cut to one measure.** Every icon button is a square of the same
   size, 48 at normal density, and a button of text is exactly as tall. The name stands under the
   square and never sets its size: one or two short words. What needs more is said in the toast,
@@ -88,10 +90,23 @@ doing something else. A screen of controls keeps every rule above and adds these
 - **A toolbar's buttons have no border.** The bar is already their panel, with an edge of its own,
   so a box around each only adds lines. The icon stands on the bar's ground, the place to tap stays
   a full square, and a press shows as on any button.
-- **A setting says what it does**, in one line under its name, about 25 characters. The rest goes
-  behind a (?) with its own place to tap.
-- **Rows by line, groups by space.** A hairline divides the rows of a group, a gap and a label
-  divide groups. Rows of one group share a height: if one wraps, all grow.
+- **A setting says what it does** in one line under its name, and nothing where the name says it.
+  The rest unfolds under the row from a "?" that ends that line: a link in the text, not a button
+  beside it, which glints once as it comes and then keeps quiet.
+- **A setting changes where it stands.** A switch, a choice and a number are controls at the end of
+  their own row, one tap. A row unfolds only when there is more to it than one control, such as a
+  permission with its state and the buttons that grant and revoke it. A switch's own settings stand
+  under it while it is on.
+- **Controls at the end of a row share one width**, on every screen: a share of the sheet with a
+  floor and a ceiling. Their edges make a column that does not move from row to row. A tick and an
+  icon keep their size and the right edge.
+- **Up to three options are cells; four, or what is too long for a cell, are a dropdown.** Shut, it
+  has an edge and a ground, so it reads as something that opens. Open, it is as wide as its longest
+  option inside the sheet's margins, with no lines between them, and shows three and a half rows:
+  the half says there is more.
+- **Rows by space, groups by line.** A row's own air divides it from the next; one hairline, under
+  the label, says where a group starts. Rows have one height while their words keep to a line, and
+  one that wraps raises no other.
 
 ## What it refuses
 
