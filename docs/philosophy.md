@@ -35,8 +35,9 @@ Neither has any use for a gradient.
   warning, and behind no other. When every row has a block, none of them is seen.
 - **A box round a word means "press me".** So does an underline, and nothing else wears either: a
   state in a border is drawn exactly like a button. What acts answers a touch, what does not sits
-  still: a row or a button of text inverts, and under an icon or a key a square of its own ink grows
-  from the finger, deepening once a hold counts.
+  still: a button of text inverts; a row, an icon and a key grow a square of their own ink from the
+  finger, deepening once a hold counts. A whole row turned over is too loud for a list tapped all
+  day.
 - **A label is nearest to what it names.** Beside its content where there is width, in a column that
   does not move between rows: that one vertical edge holds a long page together. Above it where
   there is not, closer to its own control than to the one before.
@@ -53,9 +54,9 @@ doing something else. A screen of controls keeps every rule above and adds these
 
 - **Density is one number**, a percent of normal from 75 to 125 in steps of 5. It multiplies text,
   spacing and targets alike and leaves hairlines alone; at 100 anything tapped is 44 units and
-  spacing goes by the theme's step, 7 in mono. Two floors hold at any percent: a target is never under 36, text never under 9.
-  An app asks at first run, starting from normal, keeps it in settings, and does not read the
-  system's text size. So every screen has to hold at both ends.
+  spacing goes by the theme's step, 7 in mono. Two floors hold at any percent: a target is never
+  under 36, text never under 9. An app asks at first run, starting from normal, keeps it in
+  settings, and does not read the system's text size. So every screen has to hold at both ends.
 - **A narrow sheet changes shape, not spacing.** Where the width runs out at a high density, a row's
   action goes under its text and cells become a dropdown.
 - **A screen belongs to what it was opened for.** A form is read as a text, so the text fills it;
