@@ -1,7 +1,15 @@
 # design-system
 
-## Unreleased
+## 1.15.0 - 2026-12-26
 
+Nothing for a web consumer to change. ds-mobile's lengths grow by a quarter.
+
+- The Kotlin emitter writes lengths at 100 % density: a rem is 20 dp or sp, was 16, and a px grows
+  with it, so mono's spacing goes by 7 dp. The hairline stays 1 dp, and takes px only.
+- `Tokens.kt` gains `DensityTokens`, what no theme varies: target 44, button 48, the floors (target
+  36, text 9), percents 75 to 125 in steps of 5, 100 normal. `DENSITY` in `schema.js` holds them.
+- The philosophy: density is a percent with floors, a narrow sheet changes shape, an icon button's
+  press blooms.
 - `publish.sh --dry-run` builds in a worktree at the tag instead of a clone, so nothing is repacked;
   a dry run takes 20 s.
 

@@ -1,6 +1,6 @@
 {
   "name": "@partwright/design-system",
-  "version": "1.14.2",
+  "version": "1.15.0",
   "description": "Tokens, components, page templates, one renderer and the consumer lint for static, server-rendered pages",
   "type": "module",
   "license": "Apache-2.0",
