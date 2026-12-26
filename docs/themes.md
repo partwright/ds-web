@@ -196,11 +196,17 @@ scheme's `tints`; a `<Name>Theme.kt` per theme holds every scheme, each with its
 leaves the rest. Under any other `--package`, an app's, the run writes no `Tokens.kt` and imports
 the library's `ds.tokens` types instead.
 
-- **Units**: a rem is 16 sp or dp, the browser's default root size, and a CSS px is a dp. The scale
-  and the space ladder round as the CSS does, so both halves land on the same size. `COMPOSE_LENGTH`
-  in `schema.js` fixes each length's Kotlin type, the same in every theme: `sp` text, `em` tracking,
-  `dp` layout, and `CssLength` (value and unit) for what Compose has no unit for, the `ch` measure
-  and the `vw` gutters. A length a field cannot take, a `vw` hairline, fails.
+- **Units**: lengths are written at 100 % density, where a rem is 20 sp or dp, a quarter over the
+  browser's 16px, so mono's space step is 7 dp. A px grows with the rem, a 6px radius to 7.5 dp; the
+  hairline alone stays as written, one line of the screen. The scale and the space ladder round as
+  the CSS does, then take that factor, so both halves keep the same proportions. `COMPOSE_LENGTH` in
+  `schema.js` fixes each length's Kotlin type, the same in every theme: `sp` text, `em` tracking,
+  `dp` layout, `line` the hairline's dp, and `CssLength` (value and unit) for what Compose has no
+  unit for, the `ch` measure and the `vw` gutters. A length a field cannot take, a `vw` hairline,
+  fails.
+- **What no theme varies**: `DENSITY` in `schema.js`, emitted once as `DensityTokens`: the height of
+  a target and of a button at 100 %, the least target and text at any percent, and the range and
+  step of the percents an app offers. The web CSS has none of it.
 - **Faces**: each `[font]` stack becomes the first family `src/fonts` bundles (`FAMILIES` in
   [`src/fonts/index.js`](../src/fonts/index.js)), or the theme fails. `mono` lists JetBrains Mono
   after Berkeley Mono for this reason.

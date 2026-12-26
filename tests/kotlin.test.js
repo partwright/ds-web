@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { checkContrast, general, load, render, THEMES_DIR, themes, ThemeError } from '../src/tokens/build.js';
 import { DP_PER_REM, emit, HEADER, types, writeKotlin } from '../src/tokens/kotlin.js';
-import { COMPOSE_LENGTH, LOUD, SCHEMA, SIZES } from '../src/tokens/schema.js';
+import { COMPOSE_LENGTH, DENSITY, LOUD, SCHEMA, SIZES } from '../src/tokens/schema.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const appThemes = path.join(here, '..', 'examples', 'themes');
@@ -82,9 +82,10 @@ describe('kotlin', () => {
     }
   });
 
-  it('lands the scale on the CSS sizes, a rem as 16 sp', () => {
+  it('lands the scale on the CSS sizes, a rem as 20 sp', () => {
     const theme = built[0];
     const kotlin = emit(theme, 'ds.tokens');
+    expect(DP_PER_REM).toBe(20);
     const base = Number.parseFloat(theme.type.base);
     for (const [name, exponent] of Object.entries(SIZES)) {
       const sp = Number(general(base * theme.type.scale ** exponent)) * DP_PER_REM;
@@ -92,6 +93,32 @@ describe('kotlin', () => {
     }
     expect(kotlin).toContain('displayTrack = (-0.02).em,');
     expect(kotlin).toContain('measure = CssLength(72f, CssUnit.CH),');
+  });
+
+  it('writes the grid at 100 %, a px growing with the rem and the hairline not', () => {
+    const [mono, catppuccin] = built.map((theme) => emit(theme, 'ds.tokens'));
+    [7, 14, 21, 28, 42, 56].forEach((dp, i) => expect(mono).toContain(`space${[1, 2, 3, 4, 6, 8][i]} = ${dp}.dp,`));
+    expect(catppuccin).toContain('radius = 7.5.dp,');
+    for (const kotlin of [mono, catppuccin]) expect(kotlin).toContain('hairline = 1.dp,');
+  });
+
+  it('writes what no theme varies once, its percents on their own step', () => {
+    const kotlin = types('ds.tokens');
+    for (const line of [
+      'val target: Dp = 44.dp',
+      'val button: Dp = 48.dp',
+      'val leastTarget: Dp = 36.dp',
+      'val leastText: TextUnit = 9.sp',
+      'const val NORMAL: Int = 100',
+      'const val LEAST_PERCENT: Int = 75',
+      'const val MOST_PERCENT: Int = 125',
+      'const val PERCENT_STEP: Int = 5',
+    ]) {
+      expect(kotlin).toContain(`    ${line}\n`);
+    }
+    for (const key of /** @type {const} */ (['normal', 'most-percent'])) {
+      expect((DENSITY[key] - DENSITY['least-percent']) % DENSITY['percent-step']).toBe(0);
+    }
   });
 
   it('gives each scheme the tints the CSS has', () => {
@@ -120,7 +147,7 @@ describe('kotlin', () => {
     );
     const wide = themeDir({ wide: 'extends = "mono"\n[meta]\nname = "wide"\n[shape]\nhairline = "0.1vw"\n' });
     expect(() => writeKotlin(tmp(), [load(path.join(wide, 'wide.toml'))])).toThrow(
-      new ThemeError('wide: shape.hairline: 0.1vw has no dp in Compose; use rem or px'),
+      new ThemeError('wide: shape.hairline: 0.1vw is a hairline, expected px'),
     );
   });
 

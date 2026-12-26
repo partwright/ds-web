@@ -59,9 +59,9 @@ export const SCHEMA = {
 
 /**
  * What each length becomes in Compose, since a CSS length carries its unit in the value and a
- * Kotlin field needs one type in every theme: `sp` text, `em` tracking, `dp` layout, `css` kept as
- * value and unit where Compose has no counterpart (`ch`, `vw`).
- * @type {Record<string, Record<string, 'sp' | 'em' | 'dp' | 'css'>>}
+ * Kotlin field needs one type in every theme: `sp` text, `em` tracking, `dp` layout, `line` a dp
+ * no density scales, `css` kept as value and unit where Compose has no counterpart (`ch`, `vw`).
+ * @type {Record<string, Record<string, 'sp' | 'em' | 'dp' | 'line' | 'css'>>}
  */
 export const COMPOSE_LENGTH = {
   type: { base: 'sp', measure: 'css', 'label-size': 'sp', 'label-track': 'em', 'display-track': 'em' },
@@ -77,8 +77,23 @@ export const COMPOSE_LENGTH = {
     'label-row': 'dp',
     'title-row': 'dp',
   },
-  shape: { radius: 'dp', hairline: 'dp', dot: 'dp', 'dot-pitch': 'dp' },
+  shape: { radius: 'dp', hairline: 'line', dot: 'dp', 'dot-pitch': 'dp' },
 };
+
+/**
+ * What no theme varies on a screen that is operated: a control's height and a button's at 100 %, in
+ * dp; the floors no percent goes under, in dp and sp of the screen; the percents an app may offer.
+ */
+export const DENSITY = Object.freeze({
+  target: 44,
+  button: 48,
+  'least-target': 36,
+  'least-text': 9,
+  normal: 100,
+  'least-percent': 75,
+  'most-percent': 125,
+  'percent-step': 5,
+});
 
 /** The seventeen colour roles, in declaration order. */
 export const PALETTE = Object.freeze([
