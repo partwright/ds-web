@@ -53,7 +53,7 @@ doing something else. A screen of controls keeps every rule above and adds these
 
 - **Density is one number**, a percent of normal from 75 to 125 in steps of 5. It multiplies text,
   spacing and targets alike and leaves hairlines alone; at 100 anything tapped is 44 units and
-  spacing goes by 7. Two floors hold at any percent: a target is never under 36, text never under 9.
+  spacing goes by the theme's step, 7 in mono. Two floors hold at any percent: a target is never under 36, text never under 9.
   An app asks at first run, starting from normal, keeps it in settings, and does not read the
   system's text size. So every screen has to hold at both ends.
 - **A narrow sheet changes shape, not spacing.** Where the width runs out at a high density, a row's
