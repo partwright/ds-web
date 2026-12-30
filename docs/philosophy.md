@@ -85,6 +85,10 @@ doing something else. A screen of controls keeps every rule above and adds these
   list: everyone knows the bin, and the word is as wide as the main action, which it is not. Signing
   out, cancelling a download and copying have icons as well known. Only the yes to "remove this?" is
   spelled out.
+- **A deletion asks in a card, never in its row.** A card stops the eye, as something that does not
+  come back should, and has room for what goes and what stays. Only one that turns into Undo in its
+  place skips the card. A question that deletes nothing a person made, such as emptying a cache, may
+  be asked in the row.
 - **A row's actions are bare icons at its end**, with no word and no box: the row says what they act
   on, and a long press says the name. One that every row shares, a pin or a bin, is never behind a
   tap on the row.
