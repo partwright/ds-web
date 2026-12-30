@@ -78,8 +78,13 @@ doing something else. A screen of controls keeps every rule above and adds these
   open, take out and put back: a missing button breaks this rule as surely as a lost text.
 - **An icon comes with its word.** The word may go where space is short and the icon is known; a
   long press, or a resting pointer, then says it. Back and close never need one.
-- **On a phone only the main action is a button of text.** Every other is an icon with its name
-  under it. Text stays where no icon is honest, and for the yes or no to a question.
+- **On a phone only the main action is a button of text.** A word costs a line's width, so it goes
+  to what a person came to the screen to press. Every other is an icon with its name under it. Text
+  stays where no icon is honest, and for the yes or no to a question.
+- **What removes is a bin, never the word.** At a row's end, in a card beside Save, alone under a
+  list: everyone knows the bin, and the word is as wide as the main action, which it is not. Signing
+  out, cancelling a download and copying have icons as well known. Only the yes to "remove this?" is
+  spelled out.
 - **A row's actions are bare icons at its end**, with no word and no box: the row says what they act
   on, and a long press says the name. One that every row shares, a pin or a bin, is never behind a
   tap on the row.
